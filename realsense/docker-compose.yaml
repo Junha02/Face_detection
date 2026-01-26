@@ -1,0 +1,51 @@
+services:
+  realsense-camera:
+    container_name: realsense-camera
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - "/tmp/.X11-unix:/tmp/.X11-unix:ro"
+      - "/dev:/dev"
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - ROS_DOMAIN_ID=0
+    privileged: true
+    network_mode: host
+    ipc: "host"
+    pid: "host"
+    stdin_open: true
+    tty: true
+    command: bash
+    restart: unless-stopped
+
+
+# services:
+#   face-recognition:
+#     container_name: face-recognition
+#     build:
+#       context: .
+#       dockerfile: Dockerfile
+#     volumes:
+#       - "/tmp/.X11-unix:/tmp/.X11-unix:ro"
+#       - "/dev:/dev"
+#       - "./workspace:/workspace"
+#       - "./workspace/face_recognition:/root/ros2_ws/src/face_recognition"
+#     environment:
+#       - DISPLAY=${DISPLAY:-:0}
+#       - ROS_DOMAIN_ID=0
+#     privileged: true
+#     runtime: nvidia
+#     network_mode: host
+#     ipc: "host"
+#     pid: "host"
+#     stdin_open: true
+#     tty: true
+#     command: bash
+#     restart: unless-stopped
+#     deploy:
+#       resources:
+#         reservations:
+#           devices:
+#             - driver: nvidia
+#               capabilities: [gpu]
